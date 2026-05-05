@@ -1,0 +1,2 @@
+- Não foi possível criar o RDS do Postgres 13, foi criado na versão 18.
+- O banco não se conectou, tive que instalar o pg_isready  (sudo dnf install postgresql18) e rodar o entrypoint.sh

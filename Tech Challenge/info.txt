@@ -1,0 +1,97 @@
+## Info
+
+Versão: 18
+- POSTGRES_USER=myuser
+- POSTGRES_PASSWORD=mypassword
+- POSTGRES_DB=togglemaster
+
+## Conectar 
+
+ssh -i postech.pem ec2-user@56.125.222.134
+
+## Instalacao 
+
+sudo yum update -y
+sudo yum install -y git python3 python3-pip
+git clone https://github.com/dougls/toggle-master-monolith
+cd toggle-master-monolith/
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+export DB_HOST='togglemaster.cdyltlgzxq4o.sa-east-1.rds.amazonaws.com'
+export DB_NAME='postgres'
+export DB_USER='myuser'
+export DB_PASSWORD='mypassword'
+
+entrypoint.sh
+
+## Rodar
+
+export DB_HOST='togglemaster.cdyltlgzxq4o.sa-east-1.rds.amazonaws.com'
+export DB_NAME='postgres'
+export DB_USER='myuser'
+export DB_PASSWORD='mypassword'
+
+cd toggle-master-monolith/
+source venv/bin/activate
+gunicorn --bind 0.0.0.0:5000 app:app
+
+
+## Status
+
+curl -k http://56.125.222.134:5000/health
+
+
+## Testar via curl
+
+- Listar flags
+
+curl -X GET http://localhost:5000/flags
+
+- Criar flag
+
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"name": "teste123", "is_enabled": true}' \
+  http://localhost:5000/flags
+  
+  
+- Consultar flag criada
+
+curl -X GET http://localhost:5000/flags/teste123
+
+- Atualizar flag
+
+curl -X PUT \
+  -H "Content-Type: application/json" \
+  -d '{"is_enabled": false}' \
+  http://localhost:5000/flags/teste123
+  
+- Consultar flag atualizada
+
+curl -X GET http://localhost:5000/flags/teste123
+
+
+## Testar via curl na AWS
+
+curl -k http://56.125.222.134:5000/health
+
+curl -X GET http://56.125.222.134:5000/flags
+
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"name": "teste123", "is_enabled": true}' \
+  http://56.125.222.134:5000/flags
+  
+curl -X GET http://56.125.222.134:5000/flags  
+  
+curl -X GET http://56.125.222.134:5000/flags/teste123
+
+curl -X PUT \
+  -H "Content-Type: application/json" \
+  -d '{"is_enabled": false}' \
+  http://56.125.222.134:5000/flags/teste123  
+
+curl -X GET http://56.125.222.134:5000/flags/teste123
+
+curl -X GET http://56.125.222.134:5000/flags 
