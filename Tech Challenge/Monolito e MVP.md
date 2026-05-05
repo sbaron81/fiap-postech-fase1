@@ -7,6 +7,7 @@ O código é considerado monolito pois foi desenvolvido em um arquivo (app.py), 
 ## Discuta as vantagens e desvantagens dessa abordagem para um MVP.
 
 - Vantagens
+
 A abordagem MVP (Minimum Viable Product) foca no desenvolvimento das funcionalidades essenciais, entregando um produto mais rápido para permitir testar/validar o produto, não precisando esperar até o final do desenvolvimento completo do produto para testar os sistema.
 O sistema pode ser mais simples, não necessitando da complexidade de chamadas distribuidas entre os serviços. 
 Como só tem partes ou só o essencial rodando, o custo também fica menor, tanto no desenvolvido como de infraestrutura.
