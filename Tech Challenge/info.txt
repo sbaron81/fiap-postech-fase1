@@ -1,3 +1,6 @@
+# Video
+https://youtu.be/FLGQ6H5ADG8
+
 ## Info
 
 Versão: 18
@@ -53,7 +56,7 @@ curl -X GET http://localhost:5000/flags
 
 curl -X POST \
   -H "Content-Type: application/json" \
-  -d '{"name": "baron123", "is_enabled": true}' \
+  -d '{"name": "sidnei123", "is_enabled": true}' \
   http://localhost:5000/flags
   
   
@@ -66,7 +69,7 @@ curl -X GET http://localhost:5000/flags/teste123
 curl -X PUT \
   -H "Content-Type: application/json" \
   -d '{"is_enabled": false}' \
-  http://localhost:5000/flags/baron123
+  http://localhost:5000/flags/sidnei123
   
 - Consultar flag atualizada
 
@@ -83,7 +86,7 @@ curl -X GET http://56.125.222.134:5000/flags
 
 curl -X POST \
   -H "Content-Type: application/json" \
-  -d '{"name": "baron123", "is_enabled": true}' \
+  -d '{"name": "sidnei123", "is_enabled": true}' \
   http://56.125.222.134:5000/flags
   
 curl -X GET http://56.125.222.134:5000/flags  
@@ -92,8 +95,8 @@ curl -X GET http://56.125.222.134:5000/flags/teste123
 
 curl -X PUT \
   -H "Content-Type: application/json" \
-  -d '{"is_enabled": true}' \
-  http://56.125.222.134:5000/flags/teste123  
+  -d '{"is_enabled": false}' \
+  http://56.125.222.134:5000/flags/sidnei123  
 
 curl -X GET http://56.125.222.134:5000/flags/teste123
 
